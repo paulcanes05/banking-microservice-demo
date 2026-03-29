@@ -1,0 +1,6 @@
+CREATE TABLE accounts (
+    id SERIAL PRIMARY KEY,
+    account_number VARCHAR(50) UNIQUE NOT NULL,
+    balance NUMERIC(19, 2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

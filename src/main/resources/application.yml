@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: banking-microservice
+  datasource:
+    url: jdbc:postgresql://localhost:5432/banking
+    username: ${DB_USERNAME:banking}
+    password: ${DB_PASSWORD:banking}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+
+jwt:
+  # HS256 requires >= 256 bits (32 bytes). Override via JWT_SECRET in production.
+  secret: ${JWT_SECRET:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef}
+  expiration-ms: 86400000
+
+app:
+  demo-users:
+    demo: demopass
+
+server:
+  port: 8080
